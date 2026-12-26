@@ -19,3 +19,18 @@ A two-board race version of **2048**: you and an AI opponent start with the same
 cd server
 npm install
 node index.js
+```
+
+### 2. Start the Angular frontend (`2048/`)
+In a second terminal from the project root:
+```bash
+cd ..
+npm install
+npx ng serve --proxy-config proxy.conf.json
+```
+Open http://localhost:4200
+
+### 3. Run the unit tests
+```bash
+npx ng test --watch=false
+```
