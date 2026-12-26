@@ -34,3 +34,6 @@ Open http://localhost:4200
 ```bash
 npx ng test --watch=false
 ```
+<p align="center">
+  <img width="980" height="773" alt="image" src="https://github.com/user-attachments/assets/ca356bba-27f8-4dab-b809-c8964f4c2033" />
+</p>
