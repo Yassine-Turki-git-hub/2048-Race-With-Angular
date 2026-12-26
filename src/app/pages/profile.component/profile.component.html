@@ -1,0 +1,73 @@
+<div class="min-h-screen bg-stone-100 text-stone-800 p-6 flex flex-col items-center">
+      <div class="w-full max-w-4xl space-y-6">
+        <header class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-bold">{{ auth.user()?.displayName }}</h1>
+            <p class="text-sm text-stone-500">{{ auth.user()?.email }}</p>
+          </div>
+          <div class="flex gap-3">
+            <a
+              routerLink="/play"
+              class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium px-4 py-2 rounded-lg"
+            >
+              Play
+            </a>
+            <button
+              (click)="logout()"
+              class="bg-stone-800 hover:bg-stone-900 text-white text-sm font-medium px-4 py-2 rounded-lg"
+            >
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <section class="bg-white rounded-xl shadow overflow-hidden">
+          <div class="px-6 py-4 border-b border-stone-200">
+            <h2 class="text-lg font-semibold">Match History</h2>
+          </div>
+
+          @if (loading()) {
+            <p class="p-6 text-sm text-stone-500">Loading matches...</p>
+          } @else if (matches().length === 0) {
+            <p class="p-6 text-sm text-stone-500">No matches saved yet. Play a game to record your first result.</p>
+          } @else {
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-stone-50 text-stone-600 border-b border-stone-200">
+                  <tr>
+                    <th class="px-4 py-3">Result</th>
+                    <th class="px-4 py-3">Goal</th>
+                    <th class="px-4 py-3">Difficulty</th>
+                    <th class="px-4 py-3">Your Score</th>
+                    <th class="px-4 py-3">AI Score</th>
+                    <th class="px-4 py-3">Best Tiles</th>
+                    <th class="px-4 py-3">Played</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                  @for (m of matches(); track m.playedAt) {
+                    <tr>
+                      <td class="px-4 py-3 font-semibold capitalize">
+                        @if (m.result === 'player') {
+                          <span class="text-emerald-700">Win</span>
+                        } @else if (m.result === 'opponent') {
+                          <span class="text-red-600">Loss</span>
+                        } @else {
+                          <span class="text-amber-700">Tie</span>
+                        }
+                      </td>
+                      <td class="px-4 py-3">{{ m.goal }}</td>
+                      <td class="px-4 py-3 capitalize">{{ m.difficulty }}</td>
+                      <td class="px-4 py-3">{{ m.playerScore }}</td>
+                      <td class="px-4 py-3">{{ m.opponentScore }}</td>
+                      <td class="px-4 py-3">{{ m.playerMaxTile }} vs {{ m.opponentMaxTile }}</td>
+                      <td class="px-4 py-3 text-stone-500">{{ m.playedAt | date: 'short' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </section>
+      </div>
+    </div>
